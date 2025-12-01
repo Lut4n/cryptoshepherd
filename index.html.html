@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="lut4n — Elite crypto trading education, strategy consultation, and portfolio optimization. Master the markets with lut4n.">
+  <title>lut4n — Crypto Trading Coach</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #00d4aa;
+      --accent: #ff6b35;
+      --dark: #0a0e27;
+      --dark-secondary: #1a1f3a;
+      --dark-tertiary: #2d3748;
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+    }
+
+    html, body {
+      height: 100%;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Utility Classes */
+    .gradient-text {
+      background: linear-gradient(135deg, #00d4aa 0%, #ff6b35 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glow-primary {
+      box-shadow: 0 0 20px rgba(0, 212, 170, 0.3);
+    }
+
+    .glow-accent {
+      box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 50;
+      background: rgba(26, 31, 58, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 212, 170, 0.1);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      font-family: 'Space Mono', monospace;
+      background: linear-gradient(135deg, #00d4aa 0%, #ff6b35 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--dark-secondary);
+        border-bottom: 1px solid rgba(0, 212, 170, 0.1);
+        padding: 24px;
+        gap: 16px;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* Main Content */
+    main {
+      margin-top: 80px;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 1024px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      background: rgba(0, 212, 170, 0.1);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: bold;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 18px;
+      margin-bottom: 32px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .btn-primary:hover {
+      background: #00c9a0;
+    }
+
+    .btn-secondary {
+      border: 2px solid rgba(0, 212, 170, 0.5);
+      color: var(--primary);
+      background: transparent;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 212, 170, 0.05);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(0, 212, 170, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .hero-stats {
+        gap: 12px;
+      }
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 28px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #00d4aa 0%, #ff6b35 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Services Section */
+    .services {
+      padding: 80px 24px;
+      background: rgba(26, 31, 58, 0.3);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-header h2 {
+      font-size: 40px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background: rgba(26, 31, 58, 0.5);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 212, 170, 0.1);
+      border-color: rgba(0, 212, 170, 0.4);
+    }
+
+    .card-icon {
+      font-size: 40px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .card a {
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.3s ease;
+    }
+
+    .card a:hover {
+      gap: 10px;
+    }
+
+    /* CTA Section */
+    .cta {
+      padding: 60px 24px;
+      background: linear-gradient(135deg, rgba(0, 212, 170, 0.1) 0%, rgba(255, 107, 53, 0.1) 100%);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 16px;
+      text-align: center;
+      margin: 48px 0;
+    }
+
+    .cta h3 {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    /* About Section */
+    .about {
+      padding: 80px 24px;
+    }
+
+    .about h1 {
+      font-size: 40px;
+      font-weight: bold;
+      margin-bottom: 32px;
+      background: linear-gradient(135deg, #00d4aa 0%, #ff6b35 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .about-content {
+      max-width: 800px;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 24px;
+      line-height: 1.8;
+    }
+
+    .about-content h2 {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 32px;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+
+    .about-content ul {
+      list-style: none;
+      margin: 16px 0;
+    }
+
+    .about-content li {
+      color: var(--text-muted);
+      margin: 8px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .about-content li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .quote {
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 32px 0;
+      font-style: italic;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Pricing Section */
+    .pricing {
+      padding: 80px 24px;
+      background: rgba(26, 31, 58, 0.3);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .price-card {
+      background: rgba(26, 31, 58, 0.5);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .price-card.featured {
+      background: linear-gradient(135deg, rgba(0, 212, 170, 0.1) 0%, rgba(255, 107, 53, 0.1) 100%);
+      border-color: rgba(0, 212, 170, 0.4);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--primary);
+      color: var(--dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .price-card h3 {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .price-card > p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .price {
+      font-size: 36px;
+      font-weight: bold;
+      margin: 16px 0;
+    }
+
+    .price span {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .price-features {
+      list-style: none;
+      margin: 24px 0;
+      padding: 24px 0;
+      border-top: 1px solid rgba(0, 212, 170, 0.1);
+      border-bottom: 1px solid rgba(0, 212, 170, 0.1);
+    }
+
+    .price-features li {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin: 12px 0;
+    }
+
+    .price-features li:before {
+      content: "✓ ";
+      color: var(--primary);
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .price-features li.disabled:before {
+      content: "✗ ";
+      color: #666;
+    }
+
+    .price-features li.disabled {
+      color: #666;
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 80px 24px;
+    }
+
+    .contact h1 {
+      font-size: 40px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #00d4aa 0%, #ff6b35 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .contact > p {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 32px;
+      max-width: 600px;
+    }
+
+    .contact-form {
+      background: rgba(26, 31, 58, 0.5);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 600px;
+      backdrop-filter: blur(10px);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(45, 55, 72, 0.5);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-group textarea {
+      resize: none;
+      min-height: 120px;
+    }
+
+    .form-group button {
+      width: 100%;
+      padding: 12px 24px;
+      background: var(--primary);
+      color: var(--dark);
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .form-group button:hover {
+      background: #00c9a0;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(0, 212, 170, 0.1);
+    }
+
+    .contact-item h3 {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .contact-item p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(0, 212, 170, 0.1);
+      background: rgba(26, 31, 58, 0.3);
+      backdrop-filter: blur(10px);
+      padding: 48px 24px;
+    }
+
+    .footer-content {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer-section h3 {
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .footer-section a {
+      display: block;
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(0, 212, 170, 0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .section-header h2 {
+        font-size: 32px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* Section Navigation */
+    .section {
+      scroll-margin-top: 100px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="nav-wrapper">
+      <div class="logo">lut4n</div>
+      <nav id="nav-menu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section" id="home">
+      <div class="hero-content">
+        <div class="hero-badge">↗ Crypto Trading Mastery</div>
+        <h1>Trade Smarter, <span class="gradient-text">Earn Bigger</span></h1>
+        <p>Master crypto trading with elite-level strategies, risk management, and portfolio optimization. I guide traders from chaos to consistent profits.</p>
+        
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Book Your Session</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">View Services</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">Traders Coached</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">$5M+</div>
+            <div class="stat-label">Portfolio Value</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">85%</div>
+            <div class="stat-label">Success Rate</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <h2>Services</h2>
+          <p>Comprehensive trading education and coaching to elevate your crypto trading skills</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="card">
+            <div class="card-icon">📈</div>
+            <h3>Strategy Coaching</h3>
+            <p>Develop a personalized trading plan tailored to your risk profile, time commitment, and goals.</p>
+            <a href="#">Learn More →</a>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🔍</div>
+            <h3>Portfolio Audit</h3>
+            <p>Deep analysis of your holdings, positions, and risk exposure with actionable improvements.</p>
+            <a href="#">Learn More →</a>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Risk Management</h3>
+            <p>Master position sizing, stop losses, and portfolio rebalancing for consistent returns.</p>
+            <a href="#">Learn More →</a>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">💬</div>
+            <h3>1-on-1 Sessions</h3>
+            <p>Personalized, bi-weekly sessions to review your strategy, analyze trades, and optimize your approach.</p>
+            <a href="#">Learn More →</a>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🤖</div>
+            <h3>Trading Bot Setup</h3>
+            <p>Configure automated trading strategies and rebalancing systems across exchanges.</p>
+            <a href="#">Learn More →</a>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Market Analysis</h3>
+            <p>Weekly market insights, on-chain analysis, and trading signals for major crypto assets.</p>
+            <a href="#">Learn More →</a>
+          </div>
+        </div>
+
+        <div class="cta">
+          <h3>Ready to Master Crypto Trading?</h3>
+          <p>Start your journey to consistent profits with personalized coaching and strategy development.</p>
+          <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Schedule Consultation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing section">
+      <div class="container">
+        <div class="section-header">
+          <h2 style="background: linear-gradient(135deg, #00d4aa 0%, #ff6b35 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Pricing</h2>
+          <p>Choose the coaching package that fits your trading journey</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <h3>Starter</h3>
+            <p>Perfect for beginners</p>
+            <div class="price">$100<span>/month</span></div>
+            <ul class="price-features">
+              <li>2 coaching sessions/month</li>
+              <li>Email support</li>
+              <li>Market analysis</li>
+              <li class="disabled">Portfolio audit</li>
+            </ul>
+            <button class="btn btn-secondary" style="width: 100%;">Get Started</button>
+          </div>
+
+          <div class="price-card featured">
+            <div class="price-badge">Most Popular</div>
+            <h3>Professional</h3>
+            <p>For serious traders</p>
+            <div class="price">$500<span>/month</span></div>
+            <ul class="price-features">
+              <li>4 coaching sessions/month</li>
+              <li>Priority email & Discord</li>
+              <li>Weekly market analysis</li>
+              <li>Portfolio audit (quarterly)</li>
+            </ul>
+            <button class="btn btn-primary" style="width: 100%;">Subscribe Now</button>
+          </div>
+
+          <div class="price-card">
+            <h3>Elite</h3>
+            <p>Full access & management</p>
+            <div class="price">$1,000<span>/month</span></div>
+            <ul class="price-features">
+              <li>Unlimited coaching sessions</li>
+              <li>24/7 Discord access</li>
+              <li>Daily market signals</li>
+              <li>Monthly portfolio review</li>
+            </ul>
+            <button class="btn btn-secondary" style="width: 100%;">Contact for Elite</button>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 48px;">
+          <p style="color: var(--text-muted); margin-bottom: 16px;">All packages include a <strong>free 30-minute consultation</strong></p>
+          <button class="btn" style="background: rgba(0, 212, 170, 0.1); color: var(--primary); border: 1px solid var(--primary);" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Schedule Your Free Call</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+      <div class="container">
+        <h1>About lut4n</h1>
+        
+        <div class="about-content">
+          <p>I'm  crypto trading strategist and coach with <strong>5+ years</strong> of experience in digital asset markets. I've built and optimized trading systems across bull and bear cycles, generating consistent returns for myself and my clients.</p>
+
+          <h2>My Approach</h2>
+          <p>Trading isn't about luck or following hype. It's about discipline, risk management, and repeatable strategy. I teach traders how to build a systematic approach to markets, maximize profits, and minimize losses.</p>
+
+          <h2>What I Specialize In</h2>
+          <ul>
+            <li>Technical and fundamental analysis for crypto assets</li>
+            <li>Position sizing and risk management frameworks</li>
+            <li>Portfolio diversification strategies</li>
+            <li>Automation and trading bot configuration</li>
+            <li>Psychology and discipline in trading</li>
+            <li>Market cycle recognition and timing</li>
+          </ul>
+
+          <h2>My Students Achieve</h2>
+          <p>My coaching clients typically see a <strong>40-60% improvement</strong> in their trading consistency within 3 months. More importantly, they gain confidence, clarity, and control over their trading decisions.</p>
+
+          <div class="quote">
+            "Trading is 90% psychology and 10% mechanics. Master your mind, and the profits follow."
+          </div>
+
+          <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" style="margin-top: 24px;">Get Started</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <h1>Get in Touch</h1>
+        <p>Ready to transform your trading? Schedule a consultation or send me a message.</p>
+
+        <form class="contact-form">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="John Trader" required>
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>Trading Experience</label>
+            <select required>
+              <option value="">Select your experience level</option>
+              <option value="beginner">Beginner (0-1 year)</option>
+              <option value="intermediate">Intermediate (1-3 years)</option>
+              <option value="advanced">Advanced (3+ years)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell me about your trading goals..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <button type="submit">Send Message</button>
+          </div>
+        </form>
+
+        <div class="contact-info">
+          <div class="contact-item">
+            <h3>Email</h3>
+            <p>lutankariuki25@gmail.com</p>
+          </div>
+          <div class="contact-item">
+            <h3>Discord</h3>
+            <p>Join our trading community</p>
+          </div>
+          <div class="contact-item">
+            <h3>Twitter</h3>
+            <p>@lut4n_trading</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <div class="logo" style="margin-bottom: 16px;">lut4n</div>
+          <p style="color: var(--text-muted); font-size: 14px;">Elite crypto trading education & coaching</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Navigation</h3>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-section">
+          <h3>Social</h3>
+          <a href="#">Twitter</a>
+          <a href="#">Discord</a>
+          <a href="#">LinkedIn</a>
+        </div>
+
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px;">lutankariuki25@gmail.com</p>
+          <button class="btn btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get in Touch</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> lut4n. All rights reserved.</p>
+        <p>Designed by lut4n • Engineered with precision</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    // Close menu when link is clicked
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.style.display = 'none';
+      });
+    });
+
+    // Update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Form submission
+    document.querySelector('.contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for your message! I will get back to you soon.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
